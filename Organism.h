@@ -20,6 +20,7 @@ public:
 	Organism();
 	Organism( City *city, int size);
 	void setMoved(bool value);
+	void setPosition(int newX, int newY);
 	virtual ~Organism();
 	virtual void turn() = 0;
 	char getType() const;

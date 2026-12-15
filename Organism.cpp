@@ -24,6 +24,11 @@ char Organism::getType() const {
     return type;
 }
 
+void Organism::setPosition(int newX, int newY) {
+    x = newX;
+    y = newY;
+}
+
 Organism::~Organism() {
 
 }
