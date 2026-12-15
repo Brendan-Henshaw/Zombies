@@ -4,7 +4,7 @@
 #include <iostream>
 #include "City.h"
 
-using namespace std;
+//using namespace std;
 
 class Organism
 {
@@ -25,7 +25,7 @@ public:
 	virtual void turn() = 0;
 	char getType() const;
 
-	friend ostream& operator<<( ostream &output, Organism *organism );
+	friend std::ostream& operator<<( std::ostream &output, Organism *organism );
 };
 
 #endif

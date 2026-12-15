@@ -38,7 +38,7 @@ void Human::move() {
 
     static std::mt19937 rng(std::random_device{}());
 
-    std::uniform_int_distribution<int> dist(0, validMoves.size() - 1);
+    std::uniform_int_distribution<int> dist(0, static_cast<int>(validMoves.size()) - 1);
 
     auto [newX, newY] = validMoves[dist(rng)];
 
