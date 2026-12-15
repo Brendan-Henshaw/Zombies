@@ -1,4 +1,3 @@
-#include <bemapiset.h>
 #include <iostream>
 #include <chrono>
 #include <thread>
@@ -6,7 +5,6 @@
 #include <windows.h>
 
 #include "city.h"
-#include "GameSpecs.h"
 
 int main() {
 
@@ -14,19 +12,29 @@ int main() {
 
     std::cout << city;
 
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < ITERATIONS; i++) {
 
-        HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
+        /* HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
 
         COORD topLeft = { 0, 0 };
 
-        SetConsoleCursorPosition(console, topLeft);
+        SetConsoleCursorPosition(console, topLeft); */
+
+        system("cls");
 
         city.step();
 
+        int humans = city.countType(HUMAN_CH);
+        int zombies = city.countType(ZOMBIE_CH);
+
+        if (humans == 0 && zombies == 0) {
+            std::cout << "Extinction!\n";
+            break;
+        }
+
         std::cout << city;
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        std::this_thread::sleep_for(std::chrono::milliseconds(INTERVAL));
     }
 
 
